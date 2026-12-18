@@ -565,6 +565,7 @@ function Set-ItemPermissions ($ItemId, $AppOwners, $SiteOwners, $Connection)
             Write-Error "Role 'Modify without Delete' not found"
             throw "Role 'Modify without Delete' not found"
         }
+        Set-PnPListItemPermission -List '/Lists/Recertification' -Identity $itemId -InheritPermissions -Connection $Connection
         foreach ($AppOwner in $AppOwners)
         {
             Write-Verbose "Granting 'Read' to app owner '$($AppOwner.userPrincipalName)' on item '$ItemId'"

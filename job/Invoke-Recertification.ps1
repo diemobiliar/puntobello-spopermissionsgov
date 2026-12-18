@@ -338,6 +338,7 @@ foreach ($item in $listItems)
             {
                 try
                 {
+                    Set-ItemPermissions -ItemId $item.Id -AppOwners $appOwners -SiteOwners $siteOwners -Connection $cnSite
                     Send-InfoMail -mailStatus "RecertificationMail" -toRecipients $siteOwners -ccRecipients @() -app $item['spo_AppDisplayname'] -siteUrl $item['spo_TargetUrl'].Url -Connection $cnSite
                     $values = @{
                         spo_Status = 'ApprovalRequested'
